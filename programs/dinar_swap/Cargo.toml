@@ -1,0 +1,22 @@
+[package]
+name = "dinar_swap"
+version = "0.1.0"
+description = "Token swap: pump token to Dinar 1:1"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "dinar_swap"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+localnet = []  # Use this for local testing with dynamic token addresses
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = { version = "0.31.1", features = ["token", "token_2022"] }
